@@ -11,7 +11,7 @@ public class CadastroUsuario {
         int opcao;
         ++id;
         novoUsuario.setId(id);
-        
+
         while (true) {
             System.out.println("Informe o nome do usuario: ");
             try {
@@ -26,17 +26,13 @@ public class CadastroUsuario {
             System.out.println("Informe o email do usuario: ");
             do {
                 try {
-                    novoUsuario.setEmail(t.nextLine());
-
+                    novoUsuario.setEmail(t.nextLine().trim());
                     for (Usuario usuario : usuariosCadastrados) {
                         if (usuario.getEmail().equalsIgnoreCase(novoUsuario.getEmail().trim())) {
                             throw new IllegalArgumentException("Email já registrado!");
-                        } else {
-                            break;
                         }
                     }
                     break;
-
                 } catch (Exception e) {
                     System.out.println("Erro " + e.getMessage() + " Informe o email novamente: ");
                 }
@@ -77,7 +73,7 @@ public class CadastroUsuario {
                     System.out.println("Opção inválida!");
                     break;
             }
-        } while (opcao < 1 || opcao > 3);        
+        } while (opcao < 1 || opcao > 3);
         usuariosCadastrados.add(novoUsuario);
     }
 
