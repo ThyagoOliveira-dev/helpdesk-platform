@@ -1,16 +1,14 @@
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Scanner;
 
 public class App {
 
     public static void main(String[] args) throws Exception {
-        CadastroUsuario n = new CadastroUsuario();
+        CadastroUsuario funcao = new CadastroUsuario();
 
         boolean ligar = true;
-        int opcao;
+        int opcao = 0;
         Scanner t = new Scanner(System.in);
-        do {            
+        do {
             System.out.print("""
                         ===================
                         1- Cadastrar usuarios
@@ -18,14 +16,22 @@ public class App {
                         3- Sair
                         ===================
                     """);
-            opcao = Integer.parseInt(t.nextLine());
+            do {
+                try {
+                opcao = Integer.parseInt(t.nextLine());                         
+                break;
+            } catch (Exception e) {
+                System.out.println("Erro! Insira apenas numeros inteiros");
+            }       
+                
+            } while (true);
 
             switch (opcao) {
                 case 1:
-                    n.cadastrarUsuario(t);
+                    funcao.cadastrarUsuario(t);
                     break;
                 case 2:
-                    n.mostrarUsuarios();
+                    funcao.mostrarUsuarios();
                     break;
                 case 3:
                     ligar = false;
@@ -35,7 +41,6 @@ public class App {
                     System.out.println("Opção inválida!");
                     break;
             }
-            System.out.flush();
 
         } while (ligar);
 
