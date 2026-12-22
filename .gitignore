@@ -7,7 +7,6 @@ bin/
 
 # Configurações locais do VS Code
 .vscode/
-
 # Arquivos temporários do Windows
 Thumbs.db
 Desktop.ini
