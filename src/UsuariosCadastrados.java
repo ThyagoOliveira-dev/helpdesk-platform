@@ -40,6 +40,7 @@ public class UsuariosCadastrados {
 
     public void buscaEspecifica(Scanner teclado) {
         int opcao;
+
         do {
             System.out.print("""
                     ======================
@@ -86,6 +87,48 @@ public class UsuariosCadastrados {
                             break;
                         }
                     }
+
+                    break;
+
+                case 2:
+                    String email = "";
+
+                    do {
+                        System.out.println("Qual o email?");
+                        do {
+                            try {
+                                email = Validator.validarEmail(teclado.nextLine());
+                                break;
+                            } catch (Exception e) {
+                                System.out.println(e.getMessage());
+                            }
+
+                        } while (true);
+
+                        boolean encontrou = false;
+
+                        for (int i = 0; i < usuariosCadastrados.size(); i++) {
+                            if (usuariosCadastrados.get(i).getEmail().contentEquals(String.valueOf(email))) {
+                                System.out.printf("""
+                                        Nome: %s
+                                        Email: %s
+                                        Perfil: %s
+
+                                        """,
+                                        getUsuariosCadastrados().get(i).getNome(),
+                                        getUsuariosCadastrados().get(i).getEmail(),
+                                        getUsuariosCadastrados().get(i).getPerfil());
+                                encontrou = true;
+                                break;
+                            }
+                        }
+
+                        if (encontrou) {
+                            break;
+                        } else {
+                            System.out.println("Email não encontrado!");
+                        }
+                    } while (true);
 
                     break;
                 default:
