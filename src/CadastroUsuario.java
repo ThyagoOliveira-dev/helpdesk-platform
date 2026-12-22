@@ -1,16 +1,19 @@
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Scanner;
 
 public class CadastroUsuario {
-    List<Usuario> usuariosCadastrados = new ArrayList<>();
-    int id;
+    private UsuariosCadastrados uCadastrados;
+    private int id;
+
+    public CadastroUsuario(UsuariosCadastrados uCadastrados) {
+        this.uCadastrados = uCadastrados;
+    }
 
     public void cadastrarUsuario(Scanner t) {
         Usuario novoUsuario = new Usuario();
         int opcao;
         ++id;
         novoUsuario.setId(id);
+        novoUsuario.setAtivo(true);
 
         while (true) {
             System.out.println("Informe o nome do usuario: ");
@@ -27,7 +30,7 @@ public class CadastroUsuario {
             do {
                 try {
                     novoUsuario.setEmail(t.nextLine().trim());
-                    for (Usuario usuario : usuariosCadastrados) {
+                    for (Usuario usuario : uCadastrados.getUsuariosCadastrados()) {
                         if (usuario.getEmail().equalsIgnoreCase(novoUsuario.getEmail().trim())) {
                             throw new IllegalArgumentException("Email já registrado!");
                         }
@@ -74,27 +77,7 @@ public class CadastroUsuario {
                     break;
             }
         } while (opcao < 1 || opcao > 3);
-        usuariosCadastrados.add(novoUsuario);
-    }
-
-    public void mostrarUsuarios() {
-        if (usuariosCadastrados.isEmpty()) {
-            System.out.println("Nenhum usuario cadastrado!");
-        } else {
-            for (Usuario usuario : usuariosCadastrados) {
-                System.out.printf("""
-                            ID: %d
-                            Nome: %s
-                            Email: %s
-                            Perfil: %s
-                        """,
-                        usuario.getId(),
-                        usuario.getNome(),
-                        usuario.getEmail(),
-                        usuario.getPerfil());
-            }
-
-        }
+        uCadastrados.adicionarUsuario(novoUsuario);
 
     }
 

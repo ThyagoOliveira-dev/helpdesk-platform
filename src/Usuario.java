@@ -2,6 +2,7 @@ public class Usuario {
     private int id;
     private String email, nome;
     private Perfil perfil;
+    private boolean ativo;
 
     public int getId() {
         return id;
@@ -9,6 +10,14 @@ public class Usuario {
 
     public String getEmail() {
         return email;
+    }
+
+    public boolean isAtivo() {
+        return ativo;
+    }
+
+    public void setAtivo(boolean ativo) {
+        this.ativo = ativo;
     }
 
     public String getNome() {

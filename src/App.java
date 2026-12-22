@@ -3,7 +3,8 @@ import java.util.Scanner;
 public class App {
 
     public static void main(String[] args) throws Exception {
-        CadastroUsuario funcao = new CadastroUsuario();
+        UsuariosCadastrados uCadastrados = new UsuariosCadastrados();
+        CadastroUsuario funcao = new CadastroUsuario(uCadastrados);
 
         boolean ligar = true;
         int opcao = 0;
@@ -31,7 +32,7 @@ public class App {
                     funcao.cadastrarUsuario(t);
                     break;
                 case 2:
-                    funcao.mostrarUsuarios();
+                    uCadastrados.mostrarUsuarios();
                     break;
                 case 3:
                     ligar = false;
