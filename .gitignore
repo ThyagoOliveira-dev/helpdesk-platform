@@ -1,0 +1,16 @@
+# Arquivos compilados do Java
+bin/
+*.class
+*.jar
+*.war
+*.ear
+
+# Configurações locais do VS Code
+.vscode/
+
+# Arquivos temporários do Windows
+Thumbs.db
+Desktop.ini
+
+# Logs
+*.log
